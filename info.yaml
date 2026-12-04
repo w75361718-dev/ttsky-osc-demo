@@ -1,66 +1,63 @@
-# Tiny Tapeout project information
+# Tiny Tapeout OSC project information
+# Full-pin debug interface plan.
+# All listed functions must be implemented in the schematic and layout.
+
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title: "RC Oscillator Demo"
+  author: "w75361718-dev"
+  discord: ""
+  description: "SKY130 RC oscillator with digital trimming and full debug pin access"
+  language: "Analog"
+  clock_hz: 0
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x2"          # Valid values for analog projects: 1x2, 2x2
+  # Project area: 2 columns x 2 rows
+  tiles: "2x2"
+  analog_pins: 2
+  uses_vapwr: false
 
-  # How many analog pins does your project use?
-  analog_pins: 2        # Valid values: 0 to 6
-  uses_vapwr: false       # Set to true if your project uses second analog power supply (VAPWR) in addition to 1.8V (VDPWR)
+  top_module: "tt_um_w75361718_dev_osc"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
-
-  # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
-  source_files:        
+  source_files:
     - "project.v"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
-  # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  # Digital inputs: 6-bit trim code and two enables
+  ui[0]: "Frequency trim bit 0 (LSB)"
+  ui[1]: "Frequency trim bit 1"
+  ui[2]: "Frequency trim bit 2"
+  ui[3]: "Frequency trim bit 3"
+  ui[4]: "Frequency trim bit 4"
+  ui[5]: "Frequency trim bit 5 (MSB)"
+  ui[6]: "Analog monitor enable: 1=enabled, 0=disabled"
+  ui[7]: "OSC enable: 1=run, 0=stop"
 
-  # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  # Digital outputs: oscillator clock and divided clocks
+  uo[0]: "OSC clock output"
+  uo[1]: "OSC clock divided by 2"
+  uo[2]: "OSC clock divided by 4"
+  uo[3]: "OSC clock divided by 8"
+  uo[4]: "OSC clock divided by 16"
+  uo[5]: "OSC clock divided by 32"
+  uo[6]: "OSC clock divided by 64"
+  uo[7]: "OSC clock divided by 128"
 
-  # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  # Bidirectional interfaces configured as outputs
+  # These monitor control bits; they are not frequency measurements.
+  uio[0]: "Output: trim control bit 0 monitor"
+  uio[1]: "Output: trim control bit 1 monitor"
+  uio[2]: "Output: trim control bit 2 monitor"
+  uio[3]: "Output: trim control bit 3 monitor"
+  uio[4]: "Output: trim control bit 4 monitor"
+  uio[5]: "Output: trim control bit 5 monitor"
+  uio[6]: "Output: analog monitor enable state"
+  uio[7]: "Output: OSC enable state"
 
-  # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
-  ua[0]: ""
-  ua[1]: ""
+  # Analog pins
+  ua[0]: "Buffered oscillator core waveform"
+  ua[1]: "Comparator reference voltage (VREF)"
   ua[2]: ""
   ua[3]: ""
   ua[4]: ""
   ua[5]: ""
 
-# Do not change!
 yaml_version: 6
